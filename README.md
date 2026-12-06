@@ -1,5 +1,10 @@
 # geode-diagnostics-mcp
 
+[![CI](https://github.com/gouthamaenugu/geode-diagnostics-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/gouthamaenugu/geode-diagnostics-mcp/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0_(Pure_Core)-purple.svg)](lean/lean-toolchain)
+[![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-10B981.svg)](pyproject.toml)
+
 `geode-diagnostics-mcp` is a read-only Apache Geode Diagnostics MCP Server featuring **explicit partial-member coverage honesty** — unreachable, timed-out, aggregate-only, or accessor-only observations can never collapse into `HEALTHY` or fabricate a zero bucket deficit — backed by a pure core Lean 4 (`v4.35.0`) formal proof and native Python/Lean parity checks.
 
 ## Architecture & Motivation
@@ -88,3 +93,13 @@ All 72 tests in `tests/` (verifier truth table, real Geode `1.14.4` capture pars
 - Membership view freshness (`membership_changed`) compares pre-collection and post-collection `list members` snapshots rather than holding an atomic cluster-wide membership lock across member queries.
 - Offline test coverage uses captured Apache Geode `1.14.4` `gfsh` outputs and mocked Jolokia HTTP endpoints rather than a continuously running Geode cluster in GitHub Actions.
 - An empty partition region (`bucket_count = 0`) does not treat `actual_redundancy = 0` as a bucket deficit unless `num_buckets_without_redundancy > 0`, `configured_redundancy` mismatches registry expectations, or a valid host confirms `region_missing_on_host`. When another expected hosting member is missing or times out on an empty partition region, coverage drops (`PARTIAL`, `UNKNOWN_PARTIAL_COVERAGE`, zero witnesses) rather than fabricating a deficit.
+
+## Related Verified Systems
+
+- [`pg-mcp-governance-guard`](https://github.com/gouthamaenugu/pg-mcp-governance-guard) — Lean 4 verified PostgreSQL 18 SQL capability & governance guard MCP server
+- [`pg-failover-verify`](https://github.com/gouthamaenugu/pg-failover-verify) — Lean 4 verified PG18/Kafka failover CDC reconciler
+- [`pg-valkey-invalidation`](https://github.com/gouthamaenugu/pg-valkey-invalidation) — Lean 4 verified fenced version-floor cache invalidation protocol & PG18/Redis race reproducer
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
