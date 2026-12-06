@@ -104,3 +104,17 @@ def test_native_parity_for_invalid_wire_input_and_partition_absence(lean_bin):
     assert comparison["parity"], comparison["differences"]
     assert comparison["report"]["verdict"] == "DEGRADED"
     assert comparison["report"]["witnesses"][0]["bucket_count"] is None
+
+
+def test_empty_partition_with_missing_host_parity(lean_bin):
+    fixture = FIXTURES / "partition-empty.json"
+    partial_empty = json.loads(fixture.read_bytes())
+    partial_empty["registry"]["expected_hosting_members"] = ["a", "b"]
+    partial_empty["observations"]["missing_or_error"] = [{"member_id": "b", "reason": "timeout"}]
+    comparison = compare_parity(partial_empty, lean_bin)
+    assert comparison["parity"], comparison["differences"]
+    report = comparison["report"]
+    assert (report["collection_status"], report["verdict"], report["coverage_bps"]) == (
+        "PARTIAL", "UNKNOWN_PARTIAL_COVERAGE", 5000,
+    )
+    assert report["witnesses"] == []

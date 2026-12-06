@@ -81,10 +81,10 @@ geode-diagnostics-mcp compare-parity \
   tests/fixtures/parity/partition-partial-deficit.json
 ```
 
-All 71 tests in `tests/` (verifier truth table, real Geode `1.14.4` capture parsing, mock HTTP Jolokia failures, installed `geode-diagnostics-mcp` stdio protocol & noisy-child stdout isolation, 5-fixture Python/Lean byte-for-byte parity, and recomputed-SHA-256 sabotage detection) run deterministically offline and are enforced on every commit in [CI](.github/workflows/ci.yml).
+All 72 tests in `tests/` (verifier truth table, real Geode `1.14.4` capture parsing, mock HTTP Jolokia failures, installed `geode-diagnostics-mcp` stdio protocol & noisy-child stdout isolation, Python/Lean byte-for-byte parity including empty-partition-plus-timeout regression, and recomputed-SHA-256 sabotage detection) run deterministically offline and are configured in [CI](.github/workflows/ci.yml) on `push` to `main`, `pull_request`, and `workflow_dispatch`.
 
 ## Scope & Trust Boundaries
 
 - Membership view freshness (`membership_changed`) compares pre-collection and post-collection `list members` snapshots rather than holding an atomic cluster-wide membership lock across member queries.
 - Offline test coverage uses captured Apache Geode `1.14.4` `gfsh` outputs and mocked Jolokia HTTP endpoints rather than a continuously running Geode cluster in GitHub Actions.
-- An empty partition region (`bucket_count = 0`) does not treat `actual_redundancy = 0` as a deficit unless `num_buckets_without_redundancy > 0`, `configured_redundancy` mismatches registry expectations, or a hosting member is missing/errored.
+- An empty partition region (`bucket_count = 0`) does not treat `actual_redundancy = 0` as a bucket deficit unless `num_buckets_without_redundancy > 0`, `configured_redundancy` mismatches registry expectations, or a valid host confirms `region_missing_on_host`. When another expected hosting member is missing or times out on an empty partition region, coverage drops (`PARTIAL`, `UNKNOWN_PARTIAL_COVERAGE`, zero witnesses) rather than fabricating a deficit.
