@@ -1,0 +1,229 @@
+
+(1) Executing - start locator --name=loc1 --port=10334 --dir=/tmp/cluster/loc1 --bind-address=127.0.0.1 --initial-heap=128m --max-heap=256m --J=-Dgemfire.http-service-port=0
+
+..
+Locator in /tmp/cluster/loc1 on 127.0.0.1[10334] as loc1 is currently online.
+Process ID: 27
+Uptime: 2 seconds
+Geode Version: 1.14.4
+Java Version: 1.8.0_512
+Log File: /tmp/cluster/loc1/loc1.log
+JVM Arguments: -Dgemfire.enable-cluster-configuration=true -Dgemfire.load-cluster-configuration-from-dir=false -Dgemfire.http-service-port=0 -Xms128m -Xmx256m -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=60 -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /tmp/geode/lib/geode-core-1.14.4.jar:/tmp/geode/lib/geode-dependencies.jar
+
+Successfully connected to: JMX Manager [host=6d6e51a6df0e, port=1099]
+
+Cluster configuration service is up and running.
+
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=6d6e51a6df0e, port=1099] ..
+Successfully connected to: [host=6d6e51a6df0e, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - start server --name=host1 --server-port=40404 --dir=/tmp/cluster/host1 --locators=127.0.0.1[10334] --bind-address=127.0.0.1 --group=hosts --initial-heap=128m --max-heap=256m --J=-Dgemfire.http-service-port=0
+
+..
+Server in /tmp/cluster/host1 on 6d6e51a6df0e[40404] as host1 is currently online.
+Process ID: 130
+Uptime: 2 seconds
+Geode Version: 1.14.4
+Java Version: 1.8.0_512
+Log File: /tmp/cluster/host1/host1.log
+JVM Arguments: -Dgemfire.locators=127.0.0.1[10334] -Dgemfire.groups=hosts -Dgemfire.start-dev-rest-api=false -Dgemfire.use-cluster-configuration=true -Dgemfire.bind-address=127.0.0.1 -Dgemfire.http-service-port=0 -Xms128m -Xmx256m -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=60 -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /tmp/geode/lib/geode-core-1.14.4.jar:/tmp/geode/lib/geode-dependencies.jar
+
+
+(3) Executing - start server --name=acc1 --server-port=40405 --dir=/tmp/cluster/acc1 --locators=127.0.0.1[10334] --bind-address=127.0.0.1 --group=accessors --initial-heap=128m --max-heap=256m --J=-Dgemfire.http-service-port=0
+
+..
+Server in /tmp/cluster/acc1 on 6d6e51a6df0e[40405] as acc1 is currently online.
+Process ID: 211
+Uptime: 2 seconds
+Geode Version: 1.14.4
+Java Version: 1.8.0_512
+Log File: /tmp/cluster/acc1/acc1.log
+JVM Arguments: -Dgemfire.locators=127.0.0.1[10334] -Dgemfire.groups=accessors -Dgemfire.start-dev-rest-api=false -Dgemfire.use-cluster-configuration=true -Dgemfire.bind-address=127.0.0.1 -Dgemfire.http-service-port=0 -Xms128m -Xmx256m -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=60 -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /tmp/geode/lib/geode-core-1.14.4.jar:/tmp/geode/lib/geode-dependencies.jar
+
+
+(4) Executing - create region --name=partAcc --type=PARTITION_REDUNDANT --redundant-copies=1 --group=hosts
+
+Member | Status | Message
+------ | ------ | ------------------------------------
+host1  | OK     | Region "/partAcc" created on "host1"
+
+Cluster configuration for group 'hosts' is updated.
+
+
+(5) Executing - create region --name=partAcc --type=PARTITION_PROXY_REDUNDANT --group=accessors
+
+Member | Status | Message
+------ | ------ | -----------------------------------
+acc1   | OK     | Region "/partAcc" created on "acc1"
+
+Cluster configuration for group 'accessors' is updated.
+
+
+(6) Executing - create region --name=repAcc --type=REPLICATE --group=hosts
+
+Member | Status | Message
+------ | ------ | -----------------------------------
+host1  | OK     | Region "/repAcc" created on "host1"
+
+Cluster configuration for group 'hosts' is updated.
+
+
+(7) Executing - create region --name=repAcc --type=REPLICATE_PROXY --group=accessors
+
+Member | Status | Message
+------ | ------ | ----------------------------------
+acc1   | OK     | Region "/repAcc" created on "acc1"
+
+Cluster configuration for group 'accessors' is updated.
+
+=== DESCRIBE PARTACC ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=6d6e51a6df0e, port=1099] ..
+Successfully connected to: [host=6d6e51a6df0e, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - describe region --name=/partAcc
+
+Name             : partAcc
+Data Policy      : partition
+Accessor Members : acc1
+
+Non-Default Attributes Shared By Accessor Members  
+
+  Type    |       Name       | Value
+--------- | ---------------- | ---------
+Region    | size             | 0
+          | data-policy      | PARTITION
+Partition | redundant-copies | 1
+          | local-max-memory | 0
+
+
+Name            : partAcc
+Data Policy     : partition
+Hosting Members : host1
+
+Non-Default Attributes Shared By Hosting Members  
+
+  Type    |       Name       | Value
+--------- | ---------------- | ---------
+Region    | size             | 0
+          | data-policy      | PARTITION
+Partition | redundant-copies | 1
+
+
+=== DESCRIBE REPACC ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=6d6e51a6df0e, port=1099] ..
+Successfully connected to: [host=6d6e51a6df0e, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - describe region --name=/repAcc
+
+Name             : repAcc
+Data Policy      : empty
+Accessor Members : acc1
+
+Non-Default Attributes Shared By Accessor Members  
+
+ Type  |    Name     | Value
+------ | ----------- | ---------------
+Region | data-policy | EMPTY
+       | size        | 0
+       | scope       | distributed-ack
+
+
+Name            : repAcc
+Data Policy     : replicate
+Hosting Members : host1
+
+Non-Default Attributes Shared By Hosting Members  
+
+ Type  |    Name     | Value
+------ | ----------- | ---------------
+Region | data-policy | REPLICATE
+       | size        | 0
+       | scope       | distributed-ack
+
+
+=== SHOW METRICS PARTACC ACC1 ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=6d6e51a6df0e, port=1099] ..
+Successfully connected to: [host=6d6e51a6df0e, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - show metrics --region=/partAcc --member=acc1
+
+Metrics for region:/partAcc On Member acc1
+
+Category  |            Metric            | Value
+--------- | ---------------------------- | -----
+region    | lastModifiedTime             | -1
+          | lastAccessedTime             | -1
+          | missCount                    | -1
+          | hitCount                     | -1
+          | hitRatio                     | -1.0
+          | getsRate                     | 0.0
+          | putsRate                     | 0.0
+          | createsRate                  | 0.0
+          | destroyRate                  | 0.0
+          | putAllRate                   | 0.0
+partition | putLocalRate                 | 0.0
+          | putRemoteRate                | 0.0
+          | putRemoteLatency             | 0
+          | putRemoteAvgLatency          | 0
+          | bucketCount                  | 0
+          | primaryBucketCount           | 0
+          | configuredRedundancy         | 1
+          | actualRedundancy             | 0
+          | numBucketsWithoutRedundancy  | 0
+          | totalBucketSize              | 0
+diskstore | totalEntriesOnlyOnDisk       | 0
+          | diskReadsRate                | 0.0
+          | diskWritesRate               | 0.0
+          | totalDiskWriteInProgress     | 0
+          | diskTaskWaiting              | 0
+callback  | cacheWriterCallsAvgLatency   | 0
+          | cacheListenerCallsAvgLatency | 0
+eviction  | lruEvictionRate              | 0.0
+          | lruDestroyRate               | 0.0
+
+=== SHUTDOWN ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=6d6e51a6df0e, port=1099] ..
+Successfully connected to: [host=6d6e51a6df0e, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - shutdown --include-locators=true
+
+Shutdown is triggered
+

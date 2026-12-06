@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit Lean proofs
+        working-directory: lean
+        run: |
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.35.0
+          lake build
+          test -x .lake/build/bin/geode_diag_lean
+          lake env lean -DwarningAsError=true GeodeDiagnostics/AxiomCheck.lean
+      - name: Verify the Lean axiom audit rejects an injected axiom
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'rm -f AxiomCheckNegative.lean axiom-negative.log' EXIT
+          python3 - <<'PY'
+          from pathlib import Path
+          src = Path("GeodeDiagnostics/AxiomCheck.lean").read_text(encoding="utf-8")
+          Path("AxiomCheckNegative.lean").write_text(
+              src.replace("section AutomatedAudit", "axiom GeodeDiagnostics.injectedAxiom : False\n\nsection AutomatedAudit", 1),
+              encoding="utf-8",
+          )
+          PY
+          if lake env lean -DwarningAsError=true AxiomCheckNegative.lean > axiom-negative.log 2>&1; then
+            cat axiom-negative.log
+            exit 1
+          fi
+          grep -F 'unapproved axiom declaration under GeodeDiagnostics: GeodeDiagnostics.injectedAxiom' axiom-negative.log
+      - name: Install MCP server and test tools
+        run: python -m pip install . 'mcp==2.3.0' pytest ruff
+      - name: Ruff
+        run: ruff check .
+      - name: Python unit tests
+        run: python -m pytest -q tests/test_verifier.py tests/test_adapters.py
+      - name: Installed stdio MCP smoke test
+        shell: bash
+        run: |
+          GEODE_DIAGNOSTICS_INSTALLED="$(command -v geode-diagnostics-mcp)"
+          test -x "$GEODE_DIAGNOSTICS_INSTALLED"
+          export GEODE_DIAGNOSTICS_INSTALLED
+          python -m pytest -q tests/test_stdio.py
+      - name: Lean and Python parity and recomputed-digest sabotage
+        env:
+          GEODE_DIAG_LEAN_BIN: lean/.lake/build/bin/geode_diag_lean
+        run: python -m pytest -q tests/test_parity.py

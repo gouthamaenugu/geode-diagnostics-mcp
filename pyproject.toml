@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geode-diagnostics-mcp"
+version = "0.1.0"
+description = "Read-only Apache Geode diagnostics with explicit member coverage"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2,<3"]
+
+[project.scripts]
+geode-diagnostics-mcp = "geode_diagnostics_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["geode_diagnostics_mcp*"]

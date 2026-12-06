@@ -1,0 +1,528 @@
+
+(1) Executing - start locator --name=loc1 --port=10334 --dir=/tmp/cluster/loc1 --bind-address=127.0.0.1 --hostname-for-clients=127.0.0.1 --initial-heap=128m --max-heap=256m --J=-Dgemfire.jmx-manager-http-port=7070 --J=-Dgemfire.http-service-port=7070
+
+....
+Locator in /tmp/cluster/loc1 on 127.0.0.1[10334] as loc1 is currently online.
+Process ID: 28
+Uptime: 5 seconds
+Geode Version: 1.14.4
+Java Version: 1.8.0_512
+Log File: /tmp/cluster/loc1/loc1.log
+JVM Arguments: -Dgemfire.enable-cluster-configuration=true -Dgemfire.load-cluster-configuration-from-dir=false -Dgemfire.jmx-manager-http-port=7070 -Dgemfire.http-service-port=7070 -Xms128m -Xmx256m -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=60 -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /tmp/geode/lib/geode-core-1.14.4.jar:/tmp/geode/lib/geode-dependencies.jar
+
+Successfully connected to: JMX Manager [host=b7cb22de2ed9, port=1099]
+
+Cluster configuration service is up and running.
+
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - start server --name=server1 --server-port=40404 --dir=/tmp/cluster/server1 --locators=127.0.0.1[10334] --bind-address=127.0.0.1 --initial-heap=128m --max-heap=256m --J=-Dgemfire.http-service-port=0
+
+..
+Server in /tmp/cluster/server1 on b7cb22de2ed9[40404] as server1 is currently online.
+Process ID: 141
+Uptime: 2 seconds
+Geode Version: 1.14.4
+Java Version: 1.8.0_512
+Log File: /tmp/cluster/server1/server1.log
+JVM Arguments: -Dgemfire.locators=127.0.0.1[10334] -Dgemfire.start-dev-rest-api=false -Dgemfire.use-cluster-configuration=true -Dgemfire.bind-address=127.0.0.1 -Dgemfire.http-service-port=0 -Xms128m -Xmx256m -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=60 -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /tmp/geode/lib/geode-core-1.14.4.jar:/tmp/geode/lib/geode-dependencies.jar
+
+
+(3) Executing - start server --name=server2 --server-port=40405 --dir=/tmp/cluster/server2 --locators=127.0.0.1[10334] --bind-address=127.0.0.1 --initial-heap=128m --max-heap=256m --J=-Dgemfire.http-service-port=0
+
+..
+Server in /tmp/cluster/server2 on b7cb22de2ed9[40405] as server2 is currently online.
+Process ID: 222
+Uptime: 2 seconds
+Geode Version: 1.14.4
+Java Version: 1.8.0_512
+Log File: /tmp/cluster/server2/server2.log
+JVM Arguments: -Dgemfire.locators=127.0.0.1[10334] -Dgemfire.start-dev-rest-api=false -Dgemfire.use-cluster-configuration=true -Dgemfire.bind-address=127.0.0.1 -Dgemfire.http-service-port=0 -Xms128m -Xmx256m -XX:+UseConcMarkSweepGC -XX:CMSInitiatingOccupancyFraction=60 -Dgemfire.launcher.registerSignalHandlers=true -Djava.awt.headless=true -Dsun.rmi.dgc.server.gcInterval=9223372036854775806
+Class-Path: /tmp/geode/lib/geode-core-1.14.4.jar:/tmp/geode/lib/geode-dependencies.jar
+
+
+(4) Executing - create disk-store --name=ds1 --dir=/tmp/cluster/ds1
+
+Member  | Status | Message
+------- | ------ | ---------------------------------------------------------------------------------
+server1 | OK     | Created disk store ds1
+server2 | ERROR  |  org.apache.geode.cache.DiskAccessException: For DiskStore: ds1: Could not lock..
+
+Did not complete waiting for Disk Store MBean proxy creation
+Cluster configuration for group 'cluster' is updated.
+
+
+(5) Executing - create region --name=partData --type=PARTITION_REDUNDANT --redundant-copies=1
+
+Member  | Status | Message
+------- | ------ | ---------------------------------------
+server1 | OK     | Region "/partData" created on "server1"
+server2 | OK     | Region "/partData" created on "server2"
+
+Cluster configuration for group 'cluster' is updated.
+
+
+(6) Executing - create region --name=repData --type=REPLICATE
+
+Member  | Status | Message
+------- | ------ | --------------------------------------
+server1 | OK     | Region "/repData" created on "server1"
+server2 | OK     | Region "/repData" created on "server2"
+
+Cluster configuration for group 'cluster' is updated.
+
+
+(7) Executing - put --region=/partData --key=k1 --value=v1
+
+Result      : true
+Key Class   : java.lang.String
+Key         : k1
+Value Class : java.lang.String
+Old Value   : null
+
+
+(8) Executing - put --region=/partData --key=k2 --value=v2
+
+Result      : true
+Key Class   : java.lang.String
+Key         : k2
+Value Class : java.lang.String
+Old Value   : null
+
+
+(9) Executing - put --region=/repData --key=k1 --value=v1
+
+Result      : true
+Key Class   : java.lang.String
+Key         : k1
+Value Class : java.lang.String
+Old Value   : null
+
+=== LIST MEMBERS ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - list members
+
+Member Count : 3
+
+ Name   | Id
+------- | ------------------------------------------------------
+loc1    | 127.0.0.1(loc1:28:locator)<ec><v0>:41000 [Coordinator]
+server1 | 127.0.0.1(server1:141)<v1>:41001
+server2 | 127.0.0.1(server2:222)<v2>:41002
+
+=== DESCRIBE PARTDATA ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - describe region --name=/partData
+
+Name            : partData
+Data Policy     : partition
+Hosting Members : server2
+                  server1
+
+Non-Default Attributes Shared By Hosting Members  
+
+  Type    |       Name       | Value
+--------- | ---------------- | ---------
+Region    | size             | 2
+          | data-policy      | PARTITION
+Partition | redundant-copies | 1
+
+
+=== DESCRIBE REPDATA ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - describe region --name=/repData
+
+Name            : repData
+Data Policy     : replicate
+Hosting Members : server2
+                  server1
+
+Non-Default Attributes Shared By Hosting Members  
+
+ Type  |    Name     | Value
+------ | ----------- | ---------------
+Region | data-policy | REPLICATE
+       | size        | 1
+       | scope       | distributed-ack
+
+
+=== SHOW METRICS PARTDATA SERVER1 ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - show metrics --region=/partData --member=server1
+
+Metrics for region:/partData On Member server1
+
+Category  |            Metric            | Value
+--------- | ---------------------------- | -----
+region    | lastModifiedTime             | -1
+          | lastAccessedTime             | -1
+          | missCount                    | -1
+          | hitCount                     | -1
+          | hitRatio                     | -1.0
+          | getsRate                     | 0.0
+          | putsRate                     | 2.0
+          | createsRate                  | 0.0
+          | destroyRate                  | 0.0
+          | putAllRate                   | 0.0
+partition | putLocalRate                 | 1.0
+          | putRemoteRate                | 1.0
+          | putRemoteLatency             | 0
+          | putRemoteAvgLatency          | 0
+          | bucketCount                  | 2
+          | primaryBucketCount           | 1
+          | configuredRedundancy         | 1
+          | actualRedundancy             | 1
+          | numBucketsWithoutRedundancy  | 0
+          | totalBucketSize              | 2
+diskstore | totalEntriesOnlyOnDisk       | 0
+          | diskReadsRate                | 0.0
+          | diskWritesRate               | 0.0
+          | totalDiskWriteInProgress     | 0
+          | diskTaskWaiting              | 0
+callback  | cacheWriterCallsAvgLatency   | 0
+          | cacheListenerCallsAvgLatency | 0
+eviction  | lruEvictionRate              | 0.0
+          | lruDestroyRate               | 0.0
+
+=== SHOW METRICS PARTDATA CLUSTER ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - show metrics --region=/partData
+
+Cluster-wide Region Metrics
+
+Category  |            Metric            | Value
+--------- | ---------------------------- | -----
+cluster   | member count                 | 2
+          | region entry count           | 2
+region    | lastModifiedTime             | -1
+          | lastAccessedTime             | -1
+          | missCount                    | -1
+          | hitCount                     | -1
+          | hitRatio                     | -1.0
+          | getsRate                     | 0.0
+          | putsRate                     | 0.0
+          | createsRate                  | 0.0
+          | destroyRate                  | 0.0
+          | putAllRate                   | 0.0
+partition | putLocalRate                 | 0.0
+          | putRemoteRate                | 0.0
+          | putRemoteLatency             | 0
+          | putRemoteAvgLatency          | 0
+          | bucketCount                  | 4
+          | primaryBucketCount           | 2
+          | numBucketsWithoutRedundancy  | 0
+          | totalBucketSize              | 4
+          | averageBucketSize            | 0
+diskstore | totalEntriesOnlyOnDisk       | 0
+          | diskReadsRate                | 0.0
+          | diskWritesRate               | 0.0
+          | totalDiskWriteInProgress     | 0
+          | diskTaskWaiting              | 0
+callback  | cacheWriterCallsAvgLatency   | 0
+          | cacheListenerCallsAvgLatency | 0
+eviction  | lruEvictionRate              | 0.0
+          | lruDestroyRate               | 0.0
+
+=== SHOW METRICS REPDATA SERVER1 ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - show metrics --region=/repData --member=server1
+
+Metrics for region:/repData On Member server1
+
+Category  |            Metric            | Value
+--------- | ---------------------------- | -----
+region    | lastModifiedTime             | -1
+          | lastAccessedTime             | -1
+          | missCount                    | -1
+          | hitCount                     | -1
+          | hitRatio                     | -1.0
+          | getsRate                     | 0.0
+          | putsRate                     | 0.0
+          | createsRate                  | 0.0
+          | destroyRate                  | 0.0
+          | putAllRate                   | 0.0
+partition | putLocalRate                 | -1.0
+          | putRemoteRate                | -1.0
+          | putRemoteLatency             | -1
+          | putRemoteAvgLatency          | -1
+          | bucketCount                  | -1
+          | primaryBucketCount           | -1
+          | configuredRedundancy         | -1
+          | actualRedundancy             | -1
+          | numBucketsWithoutRedundancy  | -1
+          | totalBucketSize              | -1
+diskstore | totalEntriesOnlyOnDisk       | 0
+          | diskReadsRate                | 0.0
+          | diskWritesRate               | 0.0
+          | totalDiskWriteInProgress     | 0
+          | diskTaskWaiting              | 0
+callback  | cacheWriterCallsAvgLatency   | 0
+          | cacheListenerCallsAvgLatency | 0
+eviction  | lruEvictionRate              | 0.0
+          | lruDestroyRate               | 0.0
+
+=== LIST DISK-STORES ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - list disk-stores
+
+Member Name |            Member Id             | Disk Store Name | Disk Store ID
+----------- | -------------------------------- | --------------- | ---------------------------------
+server1     | 127.0.0.1(server1:141)<v1>:41001 | ds1             | bfa443a4-a18e-4e02-9dab-cd83a78..
+
+=== LIST GATEWAYS ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - list gateways
+
+GatewaySenders or GatewayReceivers are not available in cluster
+
+=== MGMT REST CHECK ===
+{"statusCode":"OK","result":[{"id":"loc1","groups":[{"configuration":{"id":"loc1"},"runtimeInfo":[{"memberName":"loc1","id":"127.0.0.1(loc1:28:locator)<ec><v0>:41000","workingDirPath":"/tmp/cluster/loc1","logFilePath":"/tmp/cluster/loc1/loc1.log","statArchiveFilePath":"/tmp/cluster/loc1","locators":"127.0.0.1[10334]","status":"online","heapUsage":99,"maxHeapSize":247,"initHeapSize":128,"cacheXmlFilePath":"/tmp/cluster/loc1","host":"localhost","processId":28,"locatorPort":10334,"httpServicePort":7070,"clientCount":0,"cpuUsage":0.0,"webSSL":false,"server":false,"coordinator":true,"secured":false}]}],"links":{"self":"http://127.0.0.1:7070/management/v1/members/loc1","list":"http://127.0.0.1:7070/management/v1/members"}},{"id":"server2","groups":[{"configuration":{"id":"server2"},"runtimeInfo":[{"memberName":"server2","id":"127.0.0.1(server2:222)<v2>:41002","workingDirPath":"/tmp/cluster/server2","logFilePath":"/tmp/cluster/server2/server2.log","statArchiveFilePath":"/tmp/cluster/server2","locators":"127.0.0.1[10334]","status":"online","heapUsage":70,"maxHeapSize":247,"initHeapSize":128,"cacheXmlFilePath":"/tmp/cluster/server2/cache.xml","host":"localhost","processId":222,"locatorPort":0,"httpServicePort":0,"clientCount":0,"cpuUsage":0.0,"hostedRegions":["repData","partData"],"webSSL":false,"server":true,"cacheServerInfo":[{"port":40405,"maxConnections":800,"maxThreads":0,"running":true}],"coordinator":false,"secured":false}]}],"links":{"self":"http://127.0.0.1:7070/management/v1/members/server2","list":"http://127.0.0.1:7070/management/v1/members"}},{"id":"server1","groups":[{"configuration":{"id":"server1"},"runtimeInfo":[{"memberName":"server1","id":"127.0.0.1(server1:141)<v1>:41001","workingDirPath":"/tmp/cluster/server1","logFilePath":"/tmp/cluster/server1/server1.log","statArchiveFilePath":"/tmp/cluster/server1","locators":"127.0.0.1[10334]","status":"online","heapUsage":75,"maxHeapSize":247,"initHeapSize":128,"cacheXmlFilePath":"/tmp/cluster/server1/cache.xml","host":"localhost","processId":141,"locatorPort":0,"httpServicePort":0,"clientCount":0,"cpuUsage":0.0,"hostedRegions":["repData","partData"],"webSSL":false,"server":true,"cacheServerInfo":[{"port":40404,"maxConnections":800,"maxThreads":0,"running":true}],"coordinator":false,"secured":false}]}],"links":{"self":"http://127.0.0.1:7070/management/v1/members/server1","list":"http://127.0.0.1:7070/management/v1/members"}}]}
+{"statusCode":"OK","result":[{"id":"partData","groups":[{"configuration":{"name":"partData","type":"PARTITION","redundantCopies":1},"runtimeInfo":[{"entryCount":2}]}],"links":{"indexes":"http://127.0.0.1:7070/management/v1/regions/partData/indexes","self":"http://127.0.0.1:7070/management/v1/regions/partData","list":"http://127.0.0.1:7070/management/v1/regions"}},{"id":"repData","groups":[{"configuration":{"name":"repData","type":"REPLICATE"},"runtimeInfo":[{"entryCount":1}]}],"links":{"indexes":"http://127.0.0.1:7070/management/v1/regions/repData/indexes","self":"http://127.0.0.1:7070/management/v1/regions/repData","list":"http://127.0.0.1:7070/management/v1/regions"}}]}
+
+=== STOP SERVER2 AND RE-TEST DEGRADED ===
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - stop server --name=server2
+
+.......
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - list members
+
+Member Count : 2
+
+ Name   | Id
+------- | ------------------------------------------------------
+loc1    | 127.0.0.1(loc1:28:locator)<ec><v0>:41000 [Coordinator]
+server1 | 127.0.0.1(server1:141)<v1>:41001
+
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - describe region --name=/partData
+
+Name            : partData
+Data Policy     : partition
+Hosting Members : server1
+
+Non-Default Attributes Shared By Hosting Members  
+
+  Type    |       Name       | Value
+--------- | ---------------- | ---------
+Region    | size             | 2
+          | data-policy      | PARTITION
+Partition | redundant-copies | 1
+
+
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - show metrics --region=/partData --member=server1
+
+Metrics for region:/partData On Member server1
+
+Category  |            Metric            | Value
+--------- | ---------------------------- | -----
+region    | lastModifiedTime             | -1
+          | lastAccessedTime             | -1
+          | missCount                    | -1
+          | hitCount                     | -1
+          | hitRatio                     | -1.0
+          | getsRate                     | 0.0
+          | putsRate                     | 0.0
+          | createsRate                  | 0.0
+          | destroyRate                  | 0.0
+          | putAllRate                   | 0.0
+partition | putLocalRate                 | 0.0
+          | putRemoteRate                | 0.0
+          | putRemoteLatency             | 0
+          | putRemoteAvgLatency          | 0
+          | bucketCount                  | 2
+          | primaryBucketCount           | 2
+          | configuredRedundancy         | 1
+          | actualRedundancy             | 0
+          | numBucketsWithoutRedundancy  | 2
+          | totalBucketSize              | 2
+diskstore | totalEntriesOnlyOnDisk       | 0
+          | diskReadsRate                | 0.0
+          | diskWritesRate               | 0.0
+          | totalDiskWriteInProgress     | 0
+          | diskTaskWaiting              | 0
+callback  | cacheWriterCallsAvgLatency   | 0
+          | cacheListenerCallsAvgLatency | 0
+eviction  | lruEvictionRate              | 0.0
+          | lruDestroyRate               | 0.0
+
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - show metrics --region=/partData
+
+Cluster-wide Region Metrics
+
+Category  |            Metric            | Value
+--------- | ---------------------------- | -----
+cluster   | member count                 | 1
+          | region entry count           | 2
+region    | lastModifiedTime             | -1
+          | lastAccessedTime             | -1
+          | missCount                    | -1
+          | hitCount                     | -1
+          | hitRatio                     | -1.0
+          | getsRate                     | 0.0
+          | putsRate                     | 0.0
+          | createsRate                  | 0.0
+          | destroyRate                  | 0.0
+          | putAllRate                   | 0.0
+partition | putLocalRate                 | 0.0
+          | putRemoteRate                | 0.0
+          | putRemoteLatency             | 0
+          | putRemoteAvgLatency          | 0
+          | bucketCount                  | 2
+          | primaryBucketCount           | 2
+          | numBucketsWithoutRedundancy  | 2
+          | totalBucketSize              | 2
+          | averageBucketSize            | 1
+diskstore | totalEntriesOnlyOnDisk       | 0
+          | diskReadsRate                | 0.0
+          | diskWritesRate               | 0.0
+          | totalDiskWriteInProgress     | 0
+          | diskTaskWaiting              | 0
+callback  | cacheWriterCallsAvgLatency   | 0
+          | cacheListenerCallsAvgLatency | 0
+eviction  | lruEvictionRate              | 0.0
+          | lruDestroyRate               | 0.0
+
+
+(1) Executing - connect --locator=127.0.0.1[10334]
+
+Connecting to Locator at [host=127.0.0.1, port=10334] ..
+Connecting to Manager at [host=b7cb22de2ed9, port=1099] ..
+Successfully connected to: [host=b7cb22de2ed9, port=1099]
+
+You are connected to a cluster of version: 1.14.4
+
+
+(2) Executing - shutdown --include-locators=true
+
+Shutdown is triggered
+

@@ -1,0 +1,13 @@
+name = "GeodeDiagnostics"
+defaultTargets = ["GeodeDiagnostics", "geode_diag_lean"]
+moreLeanArgs = ["-DwarningAsError=true"]
+moreLeancArgs = ["-Os"]
+
+[[lean_lib]]
+name = "GeodeDiagnostics"
+
+[[lean_exe]]
+name = "geode_diag_lean"
+root = "Main"
+moreLeanArgs = ["-DwarningAsError=true"]
+moreLeancArgs = ["-Os"]
