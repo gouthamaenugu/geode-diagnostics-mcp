@@ -9,6 +9,23 @@
 
 `geode-diagnostics-mcp` is a read-only Apache Geode Diagnostics MCP Server featuring **explicit partial-member coverage honesty** — unreachable, timed-out, aggregate-only, or accessor-only observations can never collapse into `HEALTHY` or fabricate a zero bucket deficit — backed by a pure core Lean 4 (`v4.35.0`) formal proof and native Python/Lean parity checks.
 
+## Try It in 10 Seconds (`uvx`)
+
+```sh
+# Emit a SHA-256 canonical redundancy receipt against the built-in offline demo cluster:
+uvx geode-diagnostics-mcp check-redundancy demo /partData
+# -> {"collection_status":"COMPLETE","coverage_bps":10000,"verdict":"HEALTHY","exit_code":0,...}
+```
+
+```mermaid
+flowchart LR
+    Client["MCP Client (Claude / Cursor / Agent)"] -->|stdio JSON-RPC| Server["Read-Only MCP Server (4 annotated tools)"]
+    Server --> Registry["Allowlisted Cluster & Member Roster"]
+    Registry --> Adapter["Read-Only Adapter (gfsh / Jolokia / Simulator)"]
+    Adapter --> Verifier["Lean 4 Verified Coverage Honesty Verifier (0 sorry)"]
+    Verifier --> Verdict["HEALTHY | DEGRADED | UNKNOWN_PARTIAL_COVERAGE + SHA-256 Receipt"]
+```
+
 ## Architecture & Motivation
 
 In a partitioned Apache Geode cluster, an operator asking whether `/partData` is healthy can be misled in three common ways:
@@ -111,6 +128,10 @@ All 72 tests in `tests/` (verifier truth table, real Geode `1.14.4` capture pars
 - Membership view freshness (`membership_changed`) compares pre-collection and post-collection `list members` snapshots rather than holding an atomic cluster-wide membership lock across member queries.
 - Offline test coverage uses captured Apache Geode `1.14.4` `gfsh` outputs and mocked Jolokia HTTP endpoints rather than a continuously running Geode cluster in GitHub Actions.
 - An empty partition region (`bucket_count = 0`) does not treat `actual_redundancy = 0` as a bucket deficit unless `num_buckets_without_redundancy > 0`, `configured_redundancy` mismatches registry expectations, or a valid host confirms `region_missing_on_host`. When another expected hosting member is missing or times out on an empty partition region, coverage drops (`PARTIAL`, `UNKNOWN_PARTIAL_COVERAGE`, zero witnesses) rather than fabricating a deficit.
+
+## Contributing & Security
+
+Found an Apache Geode output edge case, false-healthy aggregation scenario, or adapter bug? See [CONTRIBUTING.md](CONTRIBUTING.md) for adding parity/capture tests and [SECURITY.md](SECURITY.md) for security reporting.
 
 ## Related Verified Systems
 
