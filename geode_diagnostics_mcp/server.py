@@ -9,7 +9,12 @@ from .adapters import DiagnosticsAdapter
 from .registry import ClusterRegistry, InvalidRequest
 from .verifier import canonical_json, verify_redundancy
 
-READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True)
+READ_ONLY = ToolAnnotations(
+    readOnlyHint=True,
+    destructiveHint=False,
+    idempotentHint=True,
+    openWorldHint=False,
+)
 
 
 class Diagnostics:
@@ -46,7 +51,15 @@ def _result(report: dict, *, error: bool = False) -> CallToolResult:
 def create_server(diagnostics: Diagnostics) -> MCPServer:
     server = MCPServer("geode-diagnostics-mcp", version="0.1.0")
 
-    @server.tool(annotations=READ_ONLY)
+    @server.tool(
+        annotations=ToolAnnotations(
+            title="Get Region Redundancy",
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=True,
+            openWorldHint=False,
+        )
+    )
     def get_region_redundancy(cluster_alias: str, region_path: str) -> CallToolResult:
         """Check region redundancy against the registered data-store members."""
         report = diagnostics.redundancy(cluster_alias, region_path)
@@ -59,17 +72,41 @@ def create_server(diagnostics: Diagnostics) -> MCPServer:
             return _result({"state": "invalid_request", "reason": str(exc)}, error=True)
         return _result(read(adapter))
 
-    @server.tool(annotations=READ_ONLY)
+    @server.tool(
+        annotations=ToolAnnotations(
+            title="Get Member Health",
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=True,
+            openWorldHint=False,
+        )
+    )
     def get_member_health(cluster_alias: str) -> CallToolResult:
         """List members observed online at the time of the read."""
         return cluster_tool(cluster_alias, lambda adapter: adapter.member_health())
 
-    @server.tool(annotations=READ_ONLY)
+    @server.tool(
+        annotations=ToolAnnotations(
+            title="Get Gateway Sender Backlog",
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=True,
+            openWorldHint=False,
+        )
+    )
     def get_gateway_sender_backlog(cluster_alias: str) -> CallToolResult:
         """Read gateway sender queue sizes and report missing measurements."""
         return cluster_tool(cluster_alias, lambda adapter: adapter.gateway_sender_backlog())
 
-    @server.tool(annotations=READ_ONLY)
+    @server.tool(
+        annotations=ToolAnnotations(
+            title="Get Disk Store Status",
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=True,
+            openWorldHint=False,
+        )
+    )
     def get_disk_store_status(cluster_alias: str) -> CallToolResult:
         """List observed disk stores and the status available for each store."""
         return cluster_tool(cluster_alias, lambda adapter: adapter.disk_store_status())

@@ -60,12 +60,28 @@ lake env lean -DwarningAsError=true GeodeDiagnostics/AxiomCheck.lean
 
 ## MCP Tools & Adapters
 
-The stdio MCP server (`mcp==2.3.0`, protocol `2025-11-25`) logs strictly to `stderr`, keeps `stdout` exclusively for newline-delimited JSON-RPC 2.0, and exposes four read-only tools annotated with `ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True)`:
+The stdio MCP server (`mcp==2.3.0`, protocol `2025-11-25`) logs strictly to `stderr`, keeps `stdout` exclusively for newline-delimited JSON-RPC 2.0, and exposes four read-only tools annotated with explicit MCP `ToolAnnotations` (`readOnlyHint=True`, `destructiveHint=False`, `idempotentHint=True`, `openWorldHint=False`):
 
 - `get_region_redundancy(cluster_alias, region_path)` — allowlist-checked per-host redundancy evaluation and SHA-256 receipt
 - `get_member_health(cluster_alias)` — online member roster at sample time
 - `get_gateway_sender_backlog(cluster_alias)` — reports `not_configured` when no gateway senders exist and `unavailable` if queue depth is unmeasured
 - `get_disk_store_status(cluster_alias)` — per-member disk store presence and usage where exposed
+
+Example MCP client (`stdio`) server entry:
+
+```json
+{
+  "mcpServers": {
+    "geode-diagnostics-mcp": {
+      "command": "uvx",
+      "args": ["geode-diagnostics-mcp", "serve"],
+      "env": {
+        "GEODE_DIAGNOSTICS_CONFIG": "/path/to/clusters.json"
+      }
+    }
+  }
+}
+```
 
 Three pluggable adapters implement `DiagnosticsAdapter`:
 1. `GfshReadOnlyAdapter` — builds strictly allowlisted `list members`, `describe region`, `show metrics --region=... --member=...`, `list gateways`, and `list disk-stores` commands and parses captured Apache Geode `1.14.4` outputs (`tests/fixtures/geode_1_14_4_capture.txt` and `tests/fixtures/geode_1_14_4_accessor_capture.txt`), capturing child stdout in-memory so noisy subprocesses cannot corrupt MCP framing.
@@ -103,3 +119,5 @@ All 72 tests in `tests/` (verifier truth table, real Geode `1.14.4` capture pars
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
+
+<!-- mcp-name: io.github.gouthamaenugu/geode-diagnostics-mcp -->
