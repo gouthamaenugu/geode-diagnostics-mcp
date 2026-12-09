@@ -1,6 +1,7 @@
 # geode-diagnostics-mcp
 
 [![CI](https://github.com/gouthamaenugu/geode-diagnostics-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/gouthamaenugu/geode-diagnostics-mcp/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/geode-diagnostics-mcp.svg)](https://pypi.org/project/geode-diagnostics-mcp/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0_(Pure_Core)-purple.svg)](lean/lean-toolchain)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-10B981.svg)](pyproject.toml)
