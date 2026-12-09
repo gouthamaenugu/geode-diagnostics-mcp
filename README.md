@@ -4,6 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0_(Pure_Core)-purple.svg)](lean/lean-toolchain)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-10B981.svg)](pyproject.toml)
+[![M8ven Score](https://m8ven.ai/badge/mcp/gouthamaenugu-geode-diagnostics-mcp-94cdgz?v=5cd09dec985866ef8d6912c42954eb31)](https://m8ven.ai/mcp/gouthamaenugu-geode-diagnostics-mcp-94cdgz?s=readme)
 
 `geode-diagnostics-mcp` is a read-only Apache Geode Diagnostics MCP Server featuring **explicit partial-member coverage honesty** — unreachable, timed-out, aggregate-only, or accessor-only observations can never collapse into `HEALTHY` or fabricate a zero bucket deficit — backed by a pure core Lean 4 (`v4.35.0`) formal proof and native Python/Lean parity checks.
 
