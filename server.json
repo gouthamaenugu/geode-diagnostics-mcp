@@ -3,7 +3,7 @@
   "name": "io.github.gouthamaenugu/geode-diagnostics-mcp",
   "title": "Geode Diagnostics MCP",
   "description": "Lean 4 verified read-only Apache Geode diagnostics MCP server with coverage honesty",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://github.com/gouthamaenugu/geode-diagnostics-mcp",
   "repository": {
     "url": "https://github.com/gouthamaenugu/geode-diagnostics-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "geode-diagnostics-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

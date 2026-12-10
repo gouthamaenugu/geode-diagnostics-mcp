@@ -49,7 +49,7 @@ def _result(report: dict, *, error: bool = False) -> CallToolResult:
 
 
 def create_server(diagnostics: Diagnostics) -> MCPServer:
-    server = MCPServer("geode-diagnostics-mcp", version="0.1.0")
+    server = MCPServer("geode-diagnostics-mcp", version="0.1.1")
 
     @server.tool(
         annotations=ToolAnnotations(
