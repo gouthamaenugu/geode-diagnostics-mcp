@@ -8,6 +8,8 @@
 [![M8ven Score](https://m8ven.ai/badge/mcp/gouthamaenugu-geode-diagnostics-mcp-94cdgz?v=5cd09dec985866ef8d6912c42954eb31)](https://m8ven.ai/mcp/gouthamaenugu-geode-diagnostics-mcp-94cdgz?s=readme)
 [![Glama MCP](https://img.shields.io/badge/Glama-MCP_Listing-6366F1.svg)](https://glama.ai/mcp/servers/gouthamaenugu/geode-diagnostics-mcp)
 [![DOI](https://zenodo.org/badge/github/1485490251.svg)](https://doi.org/10.5281/zenodo.25037105)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gouthamaenugu-geode-diagnostics-mcp-c9f971e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gouthamaenugu-geode-diagnostics-mcp-c9f971e1)
+
 
 `geode-diagnostics-mcp` is a read-only Apache Geode Diagnostics MCP Server featuring **explicit partial-member coverage honesty** — unreachable, timed-out, aggregate-only, or accessor-only observations can never collapse into `HEALTHY` or fabricate a zero bucket deficit — backed by a pure core Lean 4 (`v4.35.0`) formal proof and native Python/Lean parity checks.
 
