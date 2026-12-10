@@ -10,4 +10,12 @@ url: "https://github.com/gouthamaenugu/geode-diagnostics-mcp"
 license: Apache-2.0
 version: "0.1.1"
 date-released: "2026-12-09"
+doi: "10.5281/zenodo.25037105"
+identifiers:
+  - description: "Concept DOI (all versions — always resolves to latest release on Zenodo)"
+    type: doi
+    value: "10.5281/zenodo.25037105"
+  - description: "Version v0.1.1 archived snapshot on Zenodo"
+    type: doi
+    value: "10.5281/zenodo.25037106"
 abstract: "Pure core Lean 4 (v4.35.0) verified partial-member coverage honesty proofs and read-only Apache Geode diagnostics MCP server with native Python/Lean parity."
