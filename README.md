@@ -6,6 +6,7 @@
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0_(Pure_Core)-purple.svg)](lean/lean-toolchain)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-10B981.svg)](pyproject.toml)
 [![M8ven Score](https://m8ven.ai/badge/mcp/gouthamaenugu-geode-diagnostics-mcp-94cdgz?v=5cd09dec985866ef8d6912c42954eb31)](https://m8ven.ai/mcp/gouthamaenugu-geode-diagnostics-mcp-94cdgz?s=readme)
+[![Geode Diagnostics MCP on mcprush](https://mcprush.com/badge/geode-diagnostics-mcp/score.svg)](https://mcprush.com/to/geode-diagnostics-mcp?ref=badge)
 [![Glama MCP](https://img.shields.io/badge/Glama-MCP_Listing-6366F1.svg)](https://glama.ai/mcp/servers/gouthamaenugu/geode-diagnostics-mcp)
 [![DOI](https://zenodo.org/badge/github/1485490251.svg)](https://doi.org/10.5281/zenodo.25037105)
 
